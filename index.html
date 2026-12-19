@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f9f8f4">
+<meta name="description" content="一本可以离线使用的私人选题本，记录灵感，自动分类。">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="选题本">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>选题本</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png"><link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="match.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<main>
+<header><h1><img alt="" src="icon.png" width="38" height="38">选题本</h1>
+<button id="settings" aria-label="同步设置"><svg viewBox="0 0 24 24"><path d="M7 18H6a5 5 0 0 1-.6-10A7 7 0 0 1 19 10a4.1 4.1 0 0 1-1 8h-1M12 21V11m-4 4 4-4 4 4"/></svg><span id="status">正在打开</span></button></header>
+<form id="entry" autocomplete="off">
+<div class="row"><input id="title" required maxlength="160" aria-label="选题" placeholder="想写点什么？" enterkeyhint="next">
+<label class="tag"><span id="tag">✧ 自动分类</span><select aria-label="选题类型" id="type"><option value="">自动匹配</option></select></label></div>
+<textarea id="idea" rows="3" aria-label="粗略想法" placeholder="粗略想法，几个词也可以…" maxlength="6000"></textarea>
+<footer><span id="help">只写选题也能保存</span><button type="button" id="cancel" hidden>取消</button><button type="submit" id="save" class="solid" disabled>记下来</button></footer>
+</form>
+<div class="bar"><label class="filter"><span id="filterName">全部选题</span> ﹀<select id="filter" aria-label="按类型筛选"><option value="">全部选题</option></select></label><span id="count">0</span>
+<label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="query" placeholder="搜索" aria-label="搜索选题与想法"></label></div>
+<section id="list" aria-label="选题列表"></section>
+</main>
+<dialog id="panel"><header><h2>同步与备份</h2><button id="close" aria-label="关闭">×</button></header>
+<p id="details"></p>
+<div id="auth" hidden>
+<p>首次连接请只授权自己的私有仓库 <strong>pocket-topics-data</strong>。在 GitHub 选择 Only select repositories，只勾选这个仓库，确认 Contents 为 Read and write。</p>
+<a href="https://github.com/settings/personal-access-tokens/new?name=Pocket+Topics&amp;description=Sync+my+private+topics&amp;contents=write&amp;expires_in=90" target="_blank" rel="noopener noreferrer">前往 GitHub 创建专用令牌 ↗</a>
+<input id="token" type="password" aria-label="GitHub 细粒度令牌" placeholder="粘贴 github_pat_ 开头的令牌" autocomplete="off" autocapitalize="none" spellcheck="false">
+<p>令牌会记在此浏览器，仅用于访问 GitHub。仅在自己的设备使用。请勿在聊天中发送令牌。</p>
+<button class="solid" id="connect">连接私有选题库</button></div>
+<button id="retry">立即同步</button><button id="logout" hidden>断开连接</button><button id="backup">导出选题</button>
+<p>打开时每 15 秒检查更新，离线时保存在本机。清除浏览器数据前请确认已同步或先导出。删除的记录仍可能保留在私有仓库的版本历史中。</p>
+</dialog>
+<output id="toast" role="status" hidden></output>
+</body></html>
